@@ -24,7 +24,8 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "src")
+# EDITION=simple checks the rewritten chapters in src-simple/ instead.
+SRC = os.path.join(ROOT, "src-simple" if os.environ.get("EDITION") == "simple" else "src")
 
 LISTING = re.compile(r"```python \{tier=A[^}]*\}\n(.*?)```", re.S)
 FENCE = re.compile(r"```\n(.*?)```", re.S)

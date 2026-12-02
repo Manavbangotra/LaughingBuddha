@@ -9,6 +9,7 @@ to decide chapter order or numbering; it all comes from here.
 
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -20,6 +21,25 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 DATA = ROOT / "data"
 BUILD = ROOT / "build"
+
+# --- editions ----------------------------------------------------------------
+# EDITION=simple builds the plain-language edition. Its chapters live in
+# src-simple/ with the same layout as src/; any file not yet rewritten there
+# falls back to the original, so a partial rewrite still builds a whole book.
+# Output goes to build/simple/; the render caches in build/cache stay shared.
+EDITION = os.environ.get("EDITION", "original")
+if EDITION not in ("original", "simple"):
+    raise SystemExit(f"EDITION must be 'original' or 'simple', not {EDITION!r}")
+SIMPLE_SRC = ROOT / "src-simple"
+OUT = BUILD / "simple" if EDITION == "simple" else BUILD
+
+
+def src_path(*parts: str) -> Path:
+    """Source file for this edition, falling back to src/ when not rewritten."""
+    rel = Path(*parts)
+    if EDITION == "simple" and (SIMPLE_SRC / rel).is_file():
+        return SIMPLE_SRC / rel
+    return SRC / rel
 
 # --- frontmatter -------------------------------------------------------------
 
@@ -170,7 +190,7 @@ class Book:
             ("fm-notation", "05-notation", "Notation and Conventions"),
         ]:
             add(Doc(id=fid, slug=slug, title=title, kind="frontmatter",
-                    path=SRC / "frontmatter" / f"{slug}.md",
+                    path=src_path("frontmatter", f"{slug}.md"),
                     generated=(fid == "fm-toc")))
 
         # Projects grouped by the part they follow -----------------------------
@@ -185,11 +205,10 @@ class Book:
                 title=pc["title"], tier=pc["tier"],
                 summary=(pc.get("summary") or "").strip(),
             )
-            pdir = SRC / part.dir
 
             part.intro = add(Doc(
                 id=f"part-{part.number:02d}-intro", slug=f"{part.dir}-intro",
-                title=part.title, kind="part-intro", path=pdir / "_part.md",
+                title=part.title, kind="part-intro", path=src_path(part.dir, "_part.md"),
                 part=part.number,
             ))
 
@@ -197,7 +216,7 @@ class Book:
                 chapter_no += 1
                 part.chapters.append(add(Doc(
                     id=cc["id"], slug=cc["slug"], title=cc["title"],
-                    kind="chapter", path=pdir / f"{cc['slug']}.md",
+                    kind="chapter", path=src_path(part.dir, f"{cc['slug']}.md"),
                     part=part.number, tier=part.tier, number=chapter_no,
                 )))
 
@@ -205,13 +224,13 @@ class Book:
                 id=f"part-{part.number:02d}-assessment",
                 slug=f"{part.dir}-assessment",
                 title=f"Part {part.roman} — Knowledge Check and Assignments",
-                kind="assessment", path=pdir / "_assessment.md",
+                kind="assessment", path=src_path(part.dir, "_assessment.md"),
                 part=part.number,
             ))
 
             for p in projects_by_part.get(part.number, []):
                 add(Doc(id=p["id"], slug=p["slug"], title=p["title"],
-                        kind="project", path=SRC / "projects" / f"{p['slug']}.md",
+                        kind="project", path=src_path("projects", f"{p['slug']}.md"),
                         part=part.number))
 
             self.parts.append(part)
@@ -219,12 +238,12 @@ class Book:
         # Capstone -------------------------------------------------------------
         for cc in self.cfg["capstone"]["chapters"]:
             add(Doc(id=cc["id"], slug=cc["slug"], title=cc["title"],
-                    kind="capstone", path=SRC / "capstone" / f"{cc['slug']}.md"))
+                    kind="capstone", path=src_path("capstone", f"{cc['slug']}.md")))
 
         # Appendices -----------------------------------------------------------
         for i, ac in enumerate(self.cfg["appendices"]):
             d = Doc(id=ac["id"], slug=ac["slug"], title=ac["title"],
-                    kind="appendix", path=SRC / "appendices" / f"{ac['slug']}.md",
+                    kind="appendix", path=src_path("appendices", f"{ac['slug']}.md"),
                     generated=bool(ac.get("generated")))
             d.appendix_letter = chr(ord("A") + i)
             add(d)

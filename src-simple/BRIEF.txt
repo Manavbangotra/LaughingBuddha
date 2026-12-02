@@ -1,0 +1,62 @@
+# Plain-language rewrite — brief for each batch
+
+Repo: /home/sunday/Desktop/Noble/LaughingBuddha  (textbook "Machines That Learn and Act")
+The user found the book's language too hard; we are producing a plain-language
+edition for an 18-year-old reader. ~255 of 296 files are already done and approved.
+
+## Your job
+For EACH file in your batch (paths relative to src/):
+1. Read `src/<path>` in full.
+2. Build the full rewritten file in YOUR private scratch folder (named in your
+   prompt). Only when it is complete, copy it to `src-simple/<path>`
+   (mkdir -p the directory). Never leave a partial or empty file in src-simple/.
+   The final file must contain the WHOLE original, every section, nothing
+   summarised or cut.
+3. Run: `.venv/bin/python tools/simple_invariants.py src-simple/<path>`
+   It must print "ok". If not, fix and rerun until it does.
+4. Move on to the next file. Do one file at a time.
+
+NEVER modify anything under src/, tools/, or any file not in your batch.
+Do NOT run make, build.py or check.py (other batches run concurrently).
+Keep working files only in your private scratch folder.
+
+## Style — read these first
+- `src-simple/STYLE.md` — the binding style guide. Read it completely.
+- Approved examples (skim one to match tone and depth):
+  `src-simple/part-01-mathematics/ch003-vectors.md` (light smoothing),
+  `src-simple/part-28-research/ch233-scaling-revisited.md` (heavy unpacking).
+Short sentences (avg 15–20 words), plain words, "you" + active voice, explain
+every technical term at first use (keep the term), "In plain words:" lines or
+everyday analogies after dense claims, say what numbers mean.
+Target length 100–130% of the original prose. Never shorter than the original.
+
+Do NOT replace a standard technical term throughout (e.g. "corpus", "logit",
+"embedding", "token"). Introduce it with a plain explanation at first use, then
+keep using the real term — later chapters and the code rely on it.
+
+## Absolute invariants (byte for byte) — checked by tools/simple_invariants.py
+- YAML frontmatter block.
+- Every heading line (#, ##, ###…) — exact text and order.
+- Every fenced block (code, output, mermaid, text) — not one character changes.
+  Safest: copy fences programmatically from the original (placeholders + a
+  fill script) rather than retyping.
+- Every $$…$$ display maths block, in order, including any trailing
+  `(eq:label)` on the closing line.
+- Every inline $…$ maths string — same number of occurrences. Do not add new
+  inline maths in explanations (write "L" or "the number of layers" in plain
+  text); do not drop or alter any. Inline maths that wraps across a line break:
+  keep the `$…$` text exactly as in the original.
+- Any \( \) / \[ \] maths — unchanged.
+- Every {{…}} macro (ch:, eq:, cite:, term:, fig:, sec:…) — at least as many times.
+- Every `{#tbl:…}` / `{#fig:…}` anchor and table caption line — exact.
+- Every number in prose — you may explain it, never round, change or drop it.
+- Tables keep rows, columns and values.
+- Part intros (_part.md) and assessments (_assessment.md): same rules; for
+  assessments keep every question/task and its numbering; only reword prompts.
+- If the original contains an error or inconsistency, keep it as written and
+  mention it in your report (do not silently fix content).
+
+## Final report (keep it short)
+One line per file: path, invariant result, original words → new words.
+Then any judgement call worth a reviewer's eye, and any error you noticed in
+the original.

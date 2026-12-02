@@ -1,0 +1,178 @@
+# Issues found in the ORIGINAL src/ during the plain-language rewrite
+
+These are in the original book, not caused by the rewrite. Unless marked
+"fixed in src-simple", the simple edition keeps the original wording/number,
+so fixing src/ and re-applying is the clean way to correct both editions.
+
+## Factual / attribution
+- ch064 (part-07) line ~469: says d_k = 64 is used by "GPT-2, Llama, Mistral".
+  GPT-2 yes; Llama-2 7B and Mistral 7B use 128 (4096 / 32 heads).
+- ch074 (part-08) §21: the two Mikolov 2013 papers are swapped. "Efficient
+  Estimation" introduced the architectures; "Distributed Representations"
+  introduced negative sampling. Fixed in src-simple.
+- ch058 (part-06) §5.6: "The last row of that table is the one that changed" —
+  means the Large-language-models row; the last row is Fine-tuning.
+  Fixed in src-simple.
+
+## Numbers that disagree within a chapter
+- ch039 (part-04): RBF check matches to "nine decimal places" (§6.3) vs
+  "twelve decimal places" (Chapter Summary).
+- ch066 (part-07): GPT-2 small embeddings "nearly half" the model (§2) vs
+  "about a third" (§5.2).
+- ch154 (part-17): best design success "99.99%" (§2) vs "99.97%" (§9, §20).
+- ch161 (part-17): injection prevalence rise "tenfold" (§2) vs "a hundredfold"
+  (§9, §20); the table (0.1% -> 10%) supports a hundredfold.
+- ch163 (part-18): gap at budget 16 is "9.9 points" (§6) vs "9.7" (§9, §20).
+- ch188 (part-21): full autonomy on data-model design "124 vs 29 hours" (§4)
+  vs "128 vs 28" (Chapter Summary).
+
+## Wording / logic
+- ch025 (part-03) heading "4.4 Three explanations for every correlation" but
+  the section lists four.
+- ch065 (part-07) §15: garbled phrase "maximum weight is bounded below by
+  $1/T$ concerns".
+- ch115 & ch117 (part-12): maths note "costs n evaluations instead of n...
+  which is to say, it costs exactly the same" (self-correcting, garbled).
+- ch123 (part-13) §5.2: mid-sentence self-correction about softmax invariance
+  ("... no: it is invariant to constants added across the summed index").
+- ch133 (part-14) §2: "Two measurements make the case" but three follow.
+- ch138 (part-15) §6.1: "range is exponential in e ... but range is
+  exponential in 2^e" reads as contradictory.
+- ch156 (part-17) §7.2: detectors "in increasing order of strength" but listed
+  strongest first.
+- ch169 (part-18) §7.1: sources "in decreasing contribution and increasing ease
+  of removal", yet the first is both largest and most fixable.
+- ch105 (part-11) §5.5: typo "dissiminar".
+
+## Structure / formatting
+- ch061 (part-06): heading "### 5.6 What the code is good for downstream"
+  appears after section 6.5.
+- ch099 (part-11): Exercises numbered 1–7, 9, 8.
+- ch105 (part-11): Exercises numbered 1–5, 9, 6–8.
+- ch107 (part-12) exercise 2: bare dollar amounts "$0.05/page ... $0.10" are
+  parsed as inline maths — check how they render.
+
+## Added after the restart
+- ch208 (part-24) §2/§9/§20: "4.35 points per kilobyte" — table value 4.352 is a
+  fraction per KB, i.e. ~425 percentage points per KB.
+- ch208 §4: credits three fields (~half a KB) with 14% -> 61% resolution; the
+  table needs four fields (incl. decoding params). Also "Four hundred bytes" for
+  document ids vs 420 in the table.
+- ch208 §6: "a twentieth of the volume" — unclear comparison; table shows ~1/40
+  (schema/day) and ~1/3 (subtle/day).
+- ch209 §6/§20: quarterly refresh reaches 81% "for less labelling" than
+  quadrupling, but table F10 shows 14,760/yr vs 11,070/yr (more). The listing's
+  closing text repeats the claim.
+- ch209: derivatives in eq:evaluation-sets-decay-silently and the age term of
+  eq:refresh-beats-growth use -δ(1-δ)^w; exact is ln(1-δ)(1-δ)^w (small-δ approx,
+  unstated).
+- ch209 §6: monthly refresh coverage is 93% in table F11 but 95% in table F9.
+- ch219 (part-25): "the last 0.180 of coverage costs 39x what the first 0.776
+  did" — extra spend is 8462.4-216.4 = 8246 = 38.1x; 39.1x is the ratio of totals.
+- ch219 §9 (F10): visible gate hours 7.0+84.0+28.8+104.0 = 223.8 but TOTAL 322.0;
+  F1 shows 7 rows but text says "nine instruments" (output excerpts omit rows).
+- ch218 (part-25): pass^8 gains "+0.005" / "+0.055" vs table 0.004 / 0.054
+  (rounding; the "11x" claim depends on it).
+- ch205 (part-24) §2/§7: rework factor "2.25x"; listing and all other mentions
+  say 2.08x (312/150). Listing ea2 docstring says cheapest change is "finding
+  problems earlier", contradicting the chapter's conclusion.
+- ch206 (part-24) §4/§9/§20: "Four of the ten ... above 90% / 0.9" but tables show
+  three terms > 0.9 and two coverages > 90%. §4 "fourth or fifth time" vs §16
+  "Seventh instance". §10 "highest payback" ties with system prompt at 37.1.
+- ch220 (part-25): listing 1 printed text says task completion "does not fit in a
+  sprint" (1.1 days) while prose says it fits (limit 14 days). §4 "needs 122"
+  vs table 121.8.
+- part-26 _assessment.md interview item 5: unescaped "$6,000" (the _part.md uses
+  "\$6,000") — likely renders items 5–9 as broken maths.
+- ch216 (part-25): 0.109/0.022 vs 0.1094/0.0219 (rounding only).
+- ch217 (part-25): drop 0.178 -> 0.011 called "an order of magnitude"/"tenfold"
+  (actually ~16x).
+- ch185 (part-21) §9: prose says "always 26.5%" but with-testing row shows 26.3%;
+  build-up output block doesn't match listing's print format.
+- ch214 (part-25): §4 says 4x labelling budget "buys you four years, maybe";
+  §10 says it "buys a fraction of a year" — contradictory.
+- ch215 (part-25) §10: "last-hour effect is as large as the position effect" but
+  table shows -0.19 vs +0.11 (larger). §20 pilot "four percent" vs 3.8% elsewhere.
+- ch212 (part-25): §8 and listing docstring say "six ways" but METRICS has 5
+  entries and §9 says "five ways". Second listing prints "Below 81% raw agreement
+  ... already at the ceiling" but its own table shows +0.08 headroom at 81%.
+- ch213 (part-25): F0.5 ratio "0.3:1" (§11) vs ≈0.28 (§6) — rounding.
+- ch211 (part-24): many unescaped dollar amounts in prose ("$1,305 ... $44,127 ... $0.0238 ...") — pair up as inline maths; likely mis-render.
+- ch207 (part-24): detection figures disagree — exposure 93,855 at 42 req/h and
+  0.5% review implies ~469 samples for 2234.6 h, but signal table gives 153
+  samples for 2230.0 h; §4 "one in twenty thousand, need about a hundred and
+  fifty" works out to ~714 h, not "over two thousand hours". Rollback listing uses
+  2230.0 h vs first listing 2234.6 h. Summary cites "Part XXIII's benchmarks"
+  (Part XXIII is infrastructure).
+- ch221/ch222 (part-26) §9: several output blocks show fewer rows than the code
+  prints (e.g. ch221 TOTAL 9,570 includes unshown "developer templates" / "prior
+  turn's output" rows; ch222 derived-store table lacks "embedding vectors").
+- ch222: "forty-two millionths of a percent" for 0.0000417%; removing the token
+  "halves" the leak bound but it goes 17.3 -> 8.3. Unescaped dollar amounts in
+  §2/§9/§20.
+- ch221 research question 1: "a stacked stack's true miss rate" (wording slip).
+- ch228 (part-27) §2/§20: "a d-prime of 4.0, an AUC above 0.997, against a typical
+  deployed 1.55" compares AUC with d-prime (typical AUC is 0.86 per §4/§9).
+  §6 "0.058 at Δb = 0.06" — neither value is in the listing output. Exercise 2
+  says "the four criteria" while the chapter discusses three.
+- ch229 (part-27) §4/§20: says top-attributed feature is tenure, but §9 output
+  shows num_support_calls highest (0.520 vs 0.211). §4 "actionable features carry
+  55% of the weight" vs ~63% from displayed weights. Methods list mentions
+  "ablation" but the methods table has no ablation row.
+- ch227 (part-26): "six-hop chain" (§2/§20) vs "Five hops" (§4, names a retrieval
+  sub-agent); hop table has 5 rows and no retriever; transitions table has
+  "retriever -> tool server" but no "planner -> retriever". §7 "should have been
+  approved" probably means "should have required approval". Rejection rate 0.04%
+  -> 0.185 (prose) vs table baseline 0.05% -> 0.187.
+- part-27 _part.md / _assessment.md Q21: unescaped dollar amounts ("$1,400,000",
+  "$22.58") pair up as inline maths.
+- ch226 (part-26): 0.0104 is the return from "running all six detection methods"
+  (§4) but "for curation" (§20). Pretraining share "15%" (§4/§20) vs "15.1%" (§9).
+  Unescaped dollar amounts pair into fake inline maths.
+- ch223 (part-26) §2/§4/§6/§9/§20: "At α = 1.4 and λ = 2: U = 5.8" but U = αλ
+  gives 2.8; 5.8 includes a starting gap of 3 (C0 - S0) the equation omits.
+  "a factor of forty"/"40x" for 0.84/0.02 = 42.
+- ch224 (part-26): 441/day x 365 = 160,965 vs stated 161,103 (rounding of 441.4).
+  §13 cites its own chapter {{ch:sec-data-leakage}}.
+- ch232 (part-27) §14: "the fraud row shows it can be negative" — c/f can't be
+  negative; the gain from review is what goes negative. Rejecting costs "79x"
+  approving but 7.55/0.10 = 75.5 (79 needs unrounded 0.096). §16 cites
+  {{eq:coverage-is-a-union-not-a-sum}} not in its requires: list.
+- part-28 _assessment.md Q23: unescaped "$1,262M ... $0.000277" pair as maths.
+  Challenge A cites {{sec:15-advanced-concepts}} without naming the chapter.
+- ch234 (part-28): "Per served token: $0.012 against $0.572" but the table column
+  is $ / 1M tokens. §4 "at batch 512 with 64 experts" in a passage about the
+  128-expert model. "86x" vs 85.7x; "passes 87%" vs 86.9%. Capacity-factor output
+  omits the 1.10/1.50 rows. Unescaped dollar amounts.
+- ch235 (part-28): "changes three times" (§4/§20) not supported by the horizon
+  table (0.75 column changes once). "hierarchical summary index ... 0.564 at 0.11
+  of the cost" is quoted but its row is missing from the printed table. "4 of 6"
+  architectures: 32k sliding window is also excluded by the code's feasibility test.
+- ch230 (part-27) §5 first display equation: unbalanced brace
+  "\Pr[\text{out} \mid M}]" should be "\Pr[\text{out} \mid M]". §4 "Nine of the
+  eleven per-destination failures are not bugs" doesn't fit the 11-destination
+  table (two have no delete at all); §7 says "Most".
+- ch231 (part-27): build now $88,600 vs retrofit $421,540 called "a factor of
+  3.3" — actually 4.76 (matches §12's "4.8x"); running the listing gives 84,200 /
+  420,260 = 5.0x. Prose, output block and code all disagree. §4 "the unaligned
+  moves are cheaper than the aligned ones" not supported by the design table.
+- ch240 (part-28): listing docstring "refused several dozen more" vs 29 of 360.
+  Several §9 outputs are shorter than the code prints (claims table 5 of 6,
+  signals table missing "venue and reviewer scores" though prose quotes 0.34,
+  lead-time table missing 2.00 row). §16 48.9% vs ch233's 49% (rounding).
+- ch236 (part-28) §4: best split "skewed toward training" but reported best is
+  50% (code says "heavily toward training"). §3/§16 cite eq:coverage-selection-gap
+  and eq:verifier-caps-selection; requires: lists coverage-selection-decomposition
+  and verifier-quality-ceiling.
+- ch237 (part-28) §10: "Quality peaks three rounds before the composite does"
+  looks backwards (composite peaks at round 3; quality rises through round 8).
+  §12 "diversity 0.42" at round 12 matches 0% real data, not the main 5% run
+  (~0.44). The symbol V in the cadence cost formula is never defined (the
+  simple edition glosses it as "turns staleness into a money cost").
+- ch238 (part-28) §4: "a factor of 4.2 from one coefficient" (5.5/1.3 months,
+  transfer 0.05 vs 0.40+) but listing text compares 0.12 vs 0.60 (~3.2). §4
+  quotes a "0.40 and above" row the §9 table doesn't show.
+- `make numbers` (original) and `make numbers-simple` both fail identically:
+  ch147 (part-16) quotes 31.6%, 56.3% and ch148 quotes 2.2% in §9 output blocks
+  that the listings no longer print. Pre-existing in src/; not caused by the
+  rewrite (fences are byte-identical).

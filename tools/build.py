@@ -31,13 +31,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from lxml import html as lhtml
 
-from bookdata import BUILD, DATA, ROOT, Book, Doc
+from bookdata import BUILD, DATA, OUT, ROOT, Book, Doc
 from external import MathRenderer, MermaidRenderer, _browser_env
 from generated import build_generated_docs
 from render import DocRenderer, Rendered, ReferenceResolver
 
-HTML_OUT = BUILD / "html"
-PDF_OUT = BUILD / "pdf"
+HTML_OUT = OUT / "html"
+PDF_OUT = OUT / "pdf"
 TEMPLATES = ROOT / "templates"
 ASSETS = ROOT / "assets"
 PAGEDJS = ROOT / "node_modules" / ".bin" / (
@@ -222,7 +222,8 @@ class Builder:
             if not docs:
                 continue
             bodies = [{"doc": r.doc, "body": pdfify(r.body, r.doc.slug)} for r in docs]
-            html_path = BUILD / "cache" / f"pdf-{group['key']}.html"
+            html_path = OUT / "cache" / f"pdf-{group['key']}.html"
+            html_path.parent.mkdir(parents=True, exist_ok=True)
             html_path.write_text(
                 tpl.render(
                     title=group["title"], subtitle=group.get("subtitle", ""),

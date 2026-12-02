@@ -11,6 +11,10 @@
 #    make report        per-chapter status dashboard
 #    make all           code + html + pdf + book
 #    make serve         preview the site at http://localhost:8000
+#    make html-simple   render the plain-language edition into build/simple/html
+#    make check-simple  run all quality gates against the plain-language edition
+#    make numbers-simple  verify quoted results in the rewritten chapters
+#    make serve-simple  preview the plain-language edition at http://localhost:8001
 #    make clean         remove build output (keeps the render caches)
 #    make distclean     remove build output and caches
 # =============================================================================
@@ -19,7 +23,8 @@ PY      := .venv/bin/python
 TOOLS   := tools
 PART    ?=
 
-.PHONY: all html pdf book code check numbers report serve clean distclean deps
+.PHONY: all html pdf book code check numbers report serve clean distclean deps \
+        html-simple check-simple numbers-simple serve-simple
 
 all: code html pdf book
 
@@ -86,13 +91,28 @@ serve: html
 	@echo "http://localhost:8000/"
 	@cd build/html && ../../$(PY) -m http.server 8000
 
+# Plain-language edition: src-simple/ overrides src/ file by file
+# (see tools/bookdata.py and src-simple/STYLE.md).
+html-simple:
+	@EDITION=simple $(PY) $(TOOLS)/build.py html
+
+check-simple:
+	@EDITION=simple $(PY) $(TOOLS)/check.py
+
+numbers-simple:
+	@EDITION=simple $(PY) $(TOOLS)/verify_numbers.py
+
+serve-simple: html-simple
+	@echo "http://localhost:8001/"
+	@cd build/simple/html && ../../../$(PY) -m http.server 8001
+
 deps:
 	@$(PY) -m pip install -q -r requirements.txt
 	@PUPPETEER_SKIP_DOWNLOAD=1 npm install --no-audit --no-fund
 
 clean:
-	@rm -rf build/html build/pdf
-	@echo "removed build/html and build/pdf (caches kept)"
+	@rm -rf build/html build/pdf build/simple
+	@echo "removed build/html, build/pdf and build/simple (caches kept)"
 
 distclean: clean
 	@rm -rf build/cache

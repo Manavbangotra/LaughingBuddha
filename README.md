@@ -21,6 +21,42 @@ make serve         # preview at http://localhost:8000
 
 `make all` runs code extraction, HTML, per-part PDFs, and the merge.
 
+### Serving a build you already have
+
+`make serve` depends on the `html` target, so it re-renders the whole site
+(~4 minutes) before it serves anything. When `build/html` is already current,
+skip straight to the server:
+
+```bash
+cd build/html && ../../.venv/bin/python -m http.server 8000
+```
+
+Use `make serve` after editing sources, the direct form when nothing has
+changed. To do both explicitly:
+
+```bash
+make html && (cd build/html && ../../.venv/bin/python -m http.server 8000)
+```
+
+## Plain-language edition
+
+`src-simple/` holds the same book rewritten for an 18-year-old reader: shorter
+sentences, every term explained at first use, analogies after dense claims. The
+content, maths, code, numbers, headings and cross-references are unchanged.
+Each file there replaces the file at the same path in `src/`; anything missing
+falls back to the original.
+
+```bash
+make html-simple     # render into build/simple/html
+make serve-simple    # preview at http://localhost:8001
+make check-simple    # run the quality gates against the simple edition
+make numbers-simple  # verify quoted results in the rewritten chapters
+.venv/bin/python tools/simple_invariants.py   # maths/code/macros/headings unchanged vs src/
+```
+
+`src-simple/STYLE.md` is the style guide. `src-simple/SOURCE-ISSUES.txt` lists
+errors found in the original `src/` during the rewrite.
+
 ## Layout
 
 ```
